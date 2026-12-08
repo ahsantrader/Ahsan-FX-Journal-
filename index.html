@@ -10,13 +10,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<meta name="theme-color" content="#0E0F12">
+<meta name="theme-color" content="#08070A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ahsan FX">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -24,23 +24,23 @@
 
 <style>
   :root{
-    --obsidian:#0A0E17; --panel:#111726; --panel-raised:#182033; --hairline:#26304A;
-    --ivory:#E7ECF6; --ivory-dim:#8996B0; --brass:#3B7CF5; --brass-bright:#5E97FF;
-    --profit:#2FD199; --loss:#F0605C;
+    --obsidian:#08070A; --panel:#111014; --panel-raised:#19171D; --hairline:#2E2A24;
+    --ivory:#F2EDE3; --ivory-dim:#9C958A; --brass:#C6A15B; --brass-bright:#E4C584;
+    --profit:#4FBF8F; --loss:#E0736B;
   }
   body.light{
-    --obsidian:#F3F5F9; --panel:#FFFFFF; --panel-raised:#EEF1F7; --hairline:#D7DDE9;
-    --ivory:#0F1524; --ivory-dim:#5A6479; --brass:#2158D0; --brass-bright:#173F9E;
-    --profit:#0FA36B; --loss:#D6423E;
+    --obsidian:#F6F2EA; --panel:#FFFDF9; --panel-raised:#F1ECE1; --hairline:#E0D7C5;
+    --ivory:#1C1913; --ivory-dim:#6E6658; --brass:#8F6D28; --brass-bright:#765718;
+    --profit:#14805A; --loss:#B83F37;
   }
   *{box-sizing:border-box;}
-  body{margin:0;background:var(--obsidian);color:var(--ivory);font-family:'IBM Plex Sans', sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;}
+  body{margin:0;background:var(--obsidian);color:var(--ivory);font-family:'Inter', sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;}
   .wrap{max-width:1000px;margin:0 auto;padding:36px 20px 80px;}
 
   header{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--hairline);flex-wrap:wrap;gap:14px;}
   .brand{display:flex;align-items:center;gap:16px;}
-  .seal{width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk', sans-serif;font-size:20px;color:var(--brass-bright);flex-shrink:0;}
-  h1{font-family:'Space Grotesk', sans-serif;font-weight:500;font-size:26px;margin:0;letter-spacing:0.5px;}
+  .seal{width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond', Georgia, serif;font-size:20px;color:var(--brass-bright);flex-shrink:0;}
+  h1{font-family:'Cormorant Garamond', Georgia, serif;font-weight:500;font-size:26px;margin:0;letter-spacing:0.5px;}
   .sub{font-size:12px;color:var(--ivory-dim);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
   .datebox{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ivory-dim);}
   .header-right{text-align:right;display:flex;align-items:center;gap:14px;}
@@ -62,7 +62,7 @@
   .view.active{display:block;}
 
   .card{background:var(--panel);border:1px solid var(--hairline);border-radius:12px;padding:24px;margin-bottom:20px;}
-  .card h2{font-family:'Space Grotesk', sans-serif;font-weight:500;font-size:17px;margin:0 0 18px;color:var(--brass-bright);display:flex;align-items:center;gap:10px;}
+  .card h2{font-family:'Cormorant Garamond', Georgia, serif;font-weight:500;font-size:17px;margin:0 0 18px;color:var(--brass-bright);display:flex;align-items:center;gap:10px;}
   .card h2::before{content:'';width:16px;height:1px;background:var(--brass);}
   .card .subnote{font-size:12px;color:var(--ivory-dim);margin:-12px 0 16px;line-height:1.6;}
 
@@ -71,14 +71,14 @@
   .field{display:flex;flex-direction:column;gap:6px;}
   .field.full{grid-column:1/-1;}
   label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--ivory-dim);}
-  input,select,textarea{background:var(--panel-raised);border:1px solid var(--hairline);color:var(--ivory);padding:10px 12px;border-radius:7px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;outline:none;width:100%;}
+  input,select,textarea{background:var(--panel-raised);border:1px solid var(--hairline);color:var(--ivory);padding:10px 12px;border-radius:7px;font-family:'Inter',sans-serif;font-size:14px;outline:none;width:100%;}
   input:focus,select:focus,textarea:focus{border-color:var(--brass);}
   input[type=number],.mono{font-family:'IBM Plex Mono',monospace;}
   textarea{resize:vertical;min-height:56px;}
 
   .emo-row{display:flex;gap:10px;}
   .emo{flex:1;text-align:center;padding:10px;border:1px solid var(--hairline);border-radius:7px;cursor:pointer;font-size:20px;background:var(--panel-raised);}
-  .emo.selected{border-color:var(--brass);background:rgba(59,124,245,0.12);}
+  .emo.selected{border-color:var(--brass);background:rgba(198,161,91,0.12);}
 
   .check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--hairline);}
   .check-row:last-child{border-bottom:none;}
@@ -120,16 +120,16 @@
   .stat .v{font-family:'IBM Plex Mono',monospace;font-size:22px;margin-top:4px;}
 
   .acct-card{background:var(--panel-raised);border:1px solid var(--hairline);border-radius:10px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
-  .acct-card .name{font-family:'Space Grotesk', sans-serif;font-size:16px;color:var(--brass-bright);}
+  .acct-card .name{font-family:'Cormorant Garamond', Georgia, serif;font-size:16px;color:var(--brass-bright);}
   .acct-card .meta{font-size:12px;color:var(--ivory-dim);margin-top:3px;font-family:'IBM Plex Mono',monospace;}
 
   .warn-banner{background:rgba(162,86,79,0.12);border:1px solid var(--loss);color:var(--ivory);border-radius:10px;padding:14px 18px;margin-bottom:14px;font-size:13px;display:none;}
   .warn-banner.show{display:block;}
   .warn-banner strong{color:var(--loss);}
-  .warn-banner.amber{background:rgba(59,124,245,0.12);border-color:var(--brass);}
+  .warn-banner.amber{background:rgba(198,161,91,0.12);border-color:var(--brass);}
   .warn-banner.amber strong{color:var(--brass-bright);}
 
-  .tag-chip{display:inline-block;background:rgba(59,124,245,0.12);border:1px solid var(--brass);color:var(--brass-bright);font-size:10px;padding:2px 8px;border-radius:10px;margin:2px 3px 0 0;}
+  .tag-chip{display:inline-block;background:rgba(198,161,91,0.12);border:1px solid var(--brass);color:var(--brass-bright);font-size:10px;padding:2px 8px;border-radius:10px;margin:2px 3px 0 0;}
   .flag-chip{display:inline-block;background:rgba(162,86,79,0.15);border:1px solid var(--loss);color:var(--loss);font-size:10px;padding:2px 8px;border-radius:10px;margin:2px 3px 0 0;}
 
   #equityCanvas{width:100%;height:180px;display:block;}
@@ -138,11 +138,11 @@
   .review-entry .rdate{color:var(--ivory-dim);font-size:11px;font-family:'IBM Plex Mono',monospace;margin-bottom:4px;}
 
   .overview-card{background:var(--panel);border:1px solid var(--hairline);border-radius:14px;padding:24px;margin-bottom:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
-  .overview-avatar{width:64px;height:64px;border-radius:50%;flex-shrink:0;border:2px solid var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk', sans-serif;font-size:22px;color:var(--brass-bright);background:var(--panel-raised);}
+  .overview-avatar{width:64px;height:64px;border-radius:50%;flex-shrink:0;border:2px solid var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond', Georgia, serif;font-size:22px;color:var(--brass-bright);background:var(--panel-raised);}
   .overview-id{flex:1;min-width:160px;}
-  .overview-id .oname{font-family:'Space Grotesk', sans-serif;font-size:19px;color:var(--ivory);}
+  .overview-id .oname{font-family:'Cormorant Garamond', Georgia, serif;font-size:19px;color:var(--ivory);}
   .overview-id .oacct{font-size:12px;color:var(--ivory-dim);margin-top:2px;font-family:'IBM Plex Mono',monospace;}
-  .phase-badge{display:inline-block;background:rgba(59,124,245,0.15);border:1px solid var(--brass);color:var(--brass-bright);font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;text-transform:uppercase;letter-spacing:0.5px;}
+  .phase-badge{display:inline-block;background:rgba(198,161,91,0.15);border:1px solid var(--brass);color:var(--brass-bright);font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;text-transform:uppercase;letter-spacing:0.5px;}
   .overview-metrics{display:flex;gap:28px;flex-wrap:wrap;}
   .overview-metric .k{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--ivory-dim);}
   .overview-metric .v{font-family:'IBM Plex Mono',monospace;font-size:20px;margin-top:3px;}
@@ -156,8 +156,8 @@
   .heat-legend .sw{width:12px;height:12px;border-radius:3px;}
 
   .gauge-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
-  .gauge-score{font-family:'Space Grotesk', sans-serif;font-size:44px;color:var(--brass-bright);}
-  .gauge-score .of100{font-size:16px;color:var(--ivory-dim);font-family:'IBM Plex Sans',sans-serif;}
+  .gauge-score{font-family:'Cormorant Garamond', Georgia, serif;font-size:44px;color:var(--brass-bright);}
+  .gauge-score .of100{font-size:16px;color:var(--ivory-dim);font-family:'Inter',sans-serif;}
   .gauge-breakdown{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px;}
   .gauge-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ivory-dim);}
   .gauge-row .val{color:var(--ivory);font-family:'IBM Plex Mono',monospace;}
@@ -183,7 +183,53 @@
     .stat-grid{grid-template-columns:1fr;}
     table{display:block;overflow-x:auto;white-space:nowrap;}
   }
-  ::selection{background:rgba(59,124,245,0.35);}
+  ::selection{background:rgba(198,161,91,0.35);}
+
+  /* ===== Ahsan FX private-desk theme ===== */
+  body{font-variant-numeric:lining-nums;}
+  h1,h2,.card h2,.oname,.name,.phase-badge,.overview-avatar{font-variant-numeric:lining-nums;}
+  body{background:radial-gradient(1100px 520px at 50% -180px, rgba(198,161,91,0.13), transparent 70%), var(--obsidian);background-attachment:fixed;min-height:100vh;}
+  #loginScreen,#pinScreen{background:transparent !important;}
+  h1{font-weight:600;font-size:30px;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(100deg,var(--brass) 10%,var(--brass-bright) 45%,var(--brass) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .sub{font-size:10px;letter-spacing:4px;}
+  header{border-bottom:none;position:relative;}
+  header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.55;}
+  .seal{border-radius:12px;transform:rotate(45deg);width:40px;height:40px;margin:0 4px;font-size:0;background:linear-gradient(135deg,rgba(198,161,91,.22),transparent);box-shadow:0 0 24px rgba(198,161,91,.18);}
+  .seal::after{content:'A';transform:rotate(-45deg);font-size:22px;font-weight:700;color:var(--brass-bright);}
+  .login-card .seal{margin:4px auto 26px;width:54px;height:54px;font-size:0;}
+  .login-card .seal::after{font-size:30px;}
+  .card,.overview-card,.login-card{background:linear-gradient(180deg,rgba(198,161,91,0.045),transparent 90px),var(--panel);border-radius:18px;box-shadow:0 18px 40px -24px rgba(0,0,0,.65);}
+  body.light .card,body.light .overview-card,body.light .login-card{box-shadow:0 14px 34px -26px rgba(70,50,10,.35);}
+  .card h2{font-size:22px;font-weight:600;letter-spacing:.5px;color:var(--ivory);}
+  .card h2::before{width:6px;height:6px;transform:rotate(45deg);background:var(--brass);}
+  .stat,.rr-pill{border-radius:14px;}
+  .stat .v,.overview-metric .v,.rr-pill .v{font-variant-numeric:tabular-nums;letter-spacing:-.3px;}
+  .stat .k,.overview-metric .k,label,th{letter-spacing:1.6px;}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:999px;padding:5px;position:sticky;top:8px;z-index:20;box-shadow:0 10px 28px -18px rgba(0,0,0,.7);}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:1 0 auto;min-width:0;padding:10px 15px;border-radius:999px;white-space:nowrap;font-weight:500;}
+  .tab.active{background:linear-gradient(135deg,#E9CF94,#BE9650);color:#17120A;}
+  .btn{background:linear-gradient(135deg,#E9CF94,#BE9650);color:#17120A;border-radius:999px;letter-spacing:.8px;transition:filter .15s,transform .15s;}
+  .btn:hover{background:linear-gradient(135deg,#F2DCA8,#CBA45E);filter:brightness(1.04);}
+  .btn:active{transform:scale(.98);}
+  .btn.ghost{background:transparent;}
+  .btn.ghost:hover{background:rgba(198,161,91,.08);}
+  input,select,textarea{border-radius:10px;}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(198,161,91,.16);}
+  select#activeAccount{border-radius:999px;}
+  .tag.buy{background:rgba(79,191,143,.14);}
+  .tag.sell,.flag-chip,.warn-banner{background:rgba(224,115,107,.11);}
+  .warn-banner.amber{background:rgba(198,161,91,.10);}
+  .overview-avatar{box-shadow:0 0 26px rgba(198,161,91,.2);}
+  .gauge-score{font-size:60px;}
+  .toast{border-radius:999px;bottom:calc(24px + env(safe-area-inset-bottom));}
+  button:focus-visible,.tab:focus-visible{outline:2px solid var(--brass-bright);outline-offset:2px;}
+  @media (max-width:640px){
+    .wrap{padding:22px 14px 70px;}
+    .card{padding:18px;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .stat{padding:13px;} .stat .v{font-size:17px;overflow-wrap:anywhere;}
+  }
 </style>
 </head>
 <body>
@@ -285,11 +331,18 @@
 
   <div class="tabs">
     <div class="tab active" data-tab="entry">New Entry</div>
+    <div class="tab" data-tab="plan">Plan</div>
+    <div class="tab" data-tab="sync">MT5 Sync</div>
     <div class="tab" data-tab="ledger">Ledger</div>
     <div class="tab" data-tab="summary">Summary</div>
     <div class="tab" data-tab="review">Review</div>
     <div class="tab" data-tab="payouts">Payouts</div>
     <div class="tab" data-tab="compare">Compare</div>
+    <div class="tab" data-tab="sim">Simulator</div>
+    <div class="tab" data-tab="calendar">Calendar</div>
+    <div class="tab" data-tab="macro">Macro</div>
+    <div class="tab" data-tab="ai">AI Review</div>
+    <div class="tab" data-tab="library">Library</div>
     <div class="tab" data-tab="tools">Tools</div>
     <div class="tab" data-tab="accounts">Accounts</div>
     <div class="tab" data-tab="import">Backfill</div>
@@ -373,6 +426,12 @@
       </div>
 
       <div class="card">
+        <h2>My Fields</h2>
+        <div class="grid g3" id="cf-inputs"></div>
+        <p class="subnote" id="cf-empty" style="margin-top:0;">Add your own fields under Library.</p>
+      </div>
+
+      <div class="card">
         <h2>Psychology Check</h2>
         <div class="check-row"><input type="checkbox" id="chk-rules"><span>Rules Followed</span></div>
         <div class="check-row"><input type="checkbox" id="chk-revenge"><span>No Revenge Trading</span></div>
@@ -393,6 +452,108 @@
         <button class="btn ghost" id="clearBtn">Clear Form</button>
         <button class="btn" id="saveBtn">Save Trade</button>
       </div>
+    </div>
+  </div>
+
+  <!-- PLAN VIEW -->
+  <div class="view" id="view-plan">
+    <div class="card"><h2>Session Plan</h2>
+      <div class="grid g3">
+        <div class="field"><label>Date</label><input type="date" id="pl-date"></div>
+        <div class="field"><label>Bias</label><select id="pl-bias"><option value="Both">Both directions</option><option value="Buy">Buy only</option><option value="Sell">Sell only</option><option value="None">No trading</option></select></div>
+        <div class="field"><label>Max Trades</label><input type="number" min="0" step="1" id="pl-maxtrades"></div>
+        <div class="field"><label>Max Loss ($)</label><input type="number" min="0" step="0.01" id="pl-maxloss"></div>
+        <div class="field full"><label>Key Levels</label><textarea id="pl-levels" placeholder="SBR / RBS zones, liquidity"></textarea></div>
+        <div class="field full"><label>News to Avoid</label><input id="pl-news" placeholder="CPI 17:30"></div>
+      </div>
+      <label style="display:block;margin-top:12px;">Sessions I will trade</label>
+      <div class="check-row"><input type="checkbox" class="pl-session" value="Asian"><span>Asian</span></div>
+      <div class="check-row"><input type="checkbox" class="pl-session" value="London"><span>London</span></div>
+      <div class="check-row"><input type="checkbox" class="pl-session" value="London/NY Overlap"><span>London/NY Overlap</span></div>
+      <div class="check-row"><input type="checkbox" class="pl-session" value="New York"><span>New York</span></div>
+      <div class="btn-row"><button class="btn" id="pl-save">Save Plan</button></div>
+    </div>
+    <div class="card"><h2>Pre-Market Checklist</h2>
+      <div id="ck-list"></div>
+      <div class="field full" style="margin-top:14px;"><label>Edit items (one per line)</label><textarea id="ck-items" rows="5"></textarea></div>
+      <div class="btn-row"><button class="btn ghost" id="ck-save">Save Items</button></div>
+    </div>
+    <div class="card"><h2>Plan vs Reality</h2><div id="pl-result" class="subnote"></div></div>
+  </div>
+
+  <div class="view" id="view-calendar">
+    <div class="card"><h2>Economic Calendar</h2>
+      <p class="subnote">Live calendar widget from TradingView. Needs internet.</p>
+      <div id="cal-box" style="height:620px;"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-macro">
+    <div class="card"><h2>Country Macro Data</h2>
+      <p class="subnote">Latest yearly figures from the World Bank. These can lag by a year or more and are not live market data.</p>
+      <div class="grid"><div class="field"><label>Country</label><select id="mx-a"></select></div><div class="field"><label>Compare with</label><select id="mx-b"></select></div></div>
+      <div class="btn-row"><button class="btn" id="mx-load">Show Data</button></div>
+      <div id="mx-result" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-ai">
+    <div class="card"><h2>AI Trade Review</h2>
+      <p class="subnote">Uses your own API key, and your provider bills you. The key stays in this browser only. Your last 50 trades from this account (including your notes) are sent to the provider you choose.</p>
+      <div class="grid g3">
+        <div class="field"><label>Provider</label><select id="ai-provider"><option value="claude">Claude</option><option value="openai">ChatGPT</option><option value="gemini">Gemini</option></select></div>
+        <div class="field"><label>Model ID</label><input id="ai-model" placeholder="from your provider"></div>
+        <div class="field"><label>API Key</label><input type="password" id="ai-key" autocomplete="off"></div>
+      </div>
+      <div class="field full" style="margin-top:12px;"><label>Question</label><textarea id="ai-question">What patterns are costing me money, and what one rule should I follow next week?</textarea></div>
+      <div class="btn-row"><button class="btn ghost" id="ai-forget">Forget Key</button><button class="btn" id="ai-run">Review My Trades</button></div>
+      <div id="ai-output" style="white-space:pre-wrap;line-height:1.7;font-size:14px;margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <div class="view" id="view-library">
+    <div class="card"><h2>Playbook Library</h2>
+      <div class="field full"><label>Title</label><input id="lb-title" placeholder="SBR retest, London"></div>
+      <div class="field full" style="margin-top:10px;"><label>Rules / Notes</label><textarea id="lb-body" rows="5"></textarea></div>
+      <div class="btn-row"><button class="btn" id="lb-add">Add to Library</button></div>
+      <div id="lb-list" style="margin-top:16px;"></div>
+    </div>
+    <div class="card"><h2>My Journal Fields</h2>
+      <div class="field full"><label>Field names (one per line, up to 12)</label><textarea id="cf-names" rows="4" placeholder="HTF Bias&#10;Zone Timeframe"></textarea></div>
+      <div class="btn-row"><button class="btn" id="cf-save">Save Fields</button></div>
+    </div>
+  </div>
+
+  <!-- SIMULATOR VIEW -->
+  <div class="view" id="view-sim">
+    <div class="card"><h2>Monte Carlo — Pass or Breach</h2>
+      <p class="subnote">Replays random picks from this account's past trade results. It assumes a static overall drawdown and a daily limit based on starting balance. It uses closed P/L only, so floating drawdown is not counted. It is an estimate, not a forecast.</p>
+      <div class="grid g3" style="margin-top:12px;">
+        <div class="field"><label>Balance ($)</label><input type="number" id="mc-size"></div>
+        <div class="field"><label>Profit Target (%)</label><input type="number" id="mc-target"></div>
+        <div class="field"><label>Daily Loss (%)</label><input type="number" id="mc-daily"></div>
+        <div class="field"><label>Overall Loss (%)</label><input type="number" id="mc-overall"></div>
+        <div class="field"><label>Trades per Day</label><input type="number" id="mc-perday" value="2"></div>
+        <div class="field"><label>Max Trading Days</label><input type="number" id="mc-days" value="60"></div>
+        <div class="field"><label>Size Multiplier</label><input type="number" step="0.1" id="mc-mult" value="1"></div>
+      </div>
+      <div class="btn-row"><button class="btn" id="mc-run">Run 5,000 Simulations</button></div>
+    </div>
+    <div class="card"><h2>Result</h2><div class="stat-grid" id="mc-result"></div></div>
+  </div>
+
+  <!-- MT5 SYNC VIEW -->
+  <div class="view" id="view-sync">
+    <div class="card"><h2>MT5 Auto-Sync — <span id="sy-acct"></span></h2>
+      <p class="subnote">Create a key for this account and paste it into the AhsanFXSync Expert Advisor. Keep it private. The key can only send trades; it cannot read your journal.</p>
+      <div class="field full" style="margin-top:12px;"><label>Sync Key</label><input id="sy-key" class="mono" readonly placeholder="No key yet"></div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="btn" id="sy-create">Create Key</button>
+        <button class="btn ghost" id="sy-copy">Copy</button>
+        <button class="btn ghost" id="sy-revoke">Revoke</button>
+        <button class="btn ghost" id="sy-pull">Sync Now</button>
+      </div>
+      <p class="subnote" id="sy-status" style="margin-top:12px;"></p>
     </div>
   </div>
 
@@ -510,6 +671,7 @@
           <select id="a-type">
             <option value="propfirm">Prop Firm (Funded Challenge)</option>
             <option value="broker">Personal Broker Account</option>
+            <option value="backtest">Backtest</option>
           </select>
         </div>
         <div class="field"><label>Phase</label>
@@ -650,7 +812,8 @@ let pendingScreenshotExit = null;
 let editingTradeId = null;
 let currentUid = null;
 
-function todayISO(){ return new Date().toISOString().slice(0,10); }
+function localISO(d){ return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function todayISO(){ return localISO(new Date()); }
 let __uidCounter = 0;
 function uid(prefix){
   __uidCounter++;
@@ -697,6 +860,8 @@ document.getElementById('themeToggle').addEventListener('click', ()=>{
   const next = isLight ? 'dark' : 'light';
   applyTheme(next);
   localStorage.setItem('ahsanfx_theme', next);
+  document.getElementById('cal-box').innerHTML = '';
+  if(document.getElementById('view-calendar').classList.contains('active')) showCalendar();
   if(document.getElementById('view-summary').classList.contains('active')) renderSummary();
 });
 
@@ -746,6 +911,9 @@ auth.onAuthStateChanged(async (user)=>{
     renderAccounts();
     renderAccountOverview();
     calcRR();
+    await loadPlansAndKeys();
+    await loadExtras();
+    await pullMt5Trades();
     updateDailyLossWarning();
     updateOverallLossWarning();
     updateOvertradingWarning();
@@ -786,7 +954,7 @@ function applyPhaseDefaults(){
 document.getElementById('a-phase').addEventListener('change', applyPhaseDefaults);
 document.getElementById('a-type').addEventListener('change', ()=>{
   const type = document.getElementById('a-type').value;
-  if(type === 'broker'){
+  if(type === 'broker' || type === 'backtest'){
     document.getElementById('a-phase').value = 'N/A';
     document.getElementById('a-target').value = '';
     document.getElementById('a-dailyloss').value = '';
@@ -805,6 +973,11 @@ document.querySelectorAll('.tab').forEach(tab=>{
     tab.classList.add('active');
     document.getElementById('view-'+tab.dataset.tab).classList.add('active');
     if(tab.dataset.tab==='ledger') renderLedger();
+    if(tab.dataset.tab==='plan') showPlan();
+    if(tab.dataset.tab==='sim') showSim();
+    if(tab.dataset.tab==='calendar') showCalendar();
+    if(tab.dataset.tab==='macro') loadCountries();
+    if(tab.dataset.tab==='sync') renderSync();
     if(tab.dataset.tab==='summary') renderSummary();
     if(tab.dataset.tab==='accounts') renderAccounts();
     if(tab.dataset.tab==='payouts') renderPayouts();
@@ -898,6 +1071,7 @@ function enterEditMode(trade){
     if(el) el.classList.add('selected');
   }
 
+  fillCustom(trade.custom);
   pendingScreenshot = null; pendingScreenshotExit = null;
   document.getElementById('f-screenshot').value = '';
   document.getElementById('f-screenshot-exit').value = '';
@@ -1041,6 +1215,7 @@ function renderAccountSwitcher(){
 document.getElementById('activeAccount').addEventListener('change', async (e)=>{
   activeAccountId = e.target.value;
   await saveActiveAccount();
+  showPlan(); renderSync(); showSim();
   renderLedger(); renderSummary(); updateDailyLossWarning(); updateOverallLossWarning(); updateOvertradingWarning(); renderAccountOverview();
   updateWeeklyGoalWarning(); updateCooldownBanner(); updateMonthlyStatementReminder();
 });
@@ -1129,7 +1304,7 @@ function renderAccounts(){
     return `<div class="acct-card">
       <div>
         <div class="name">${a.name} <span class="phase-badge">${a.phase||'Funded'}</span></div>
-        <div class="meta">${a.broker||'—'} · ${a.accountType==='broker'?'Broker Account':'Prop Firm'} · Size: ${a.size||'—'} · Risk/Trade: ${a.riskPct||'—'}% · Daily Loss: ${a.dailyLossPct||'—'}% · Overall Loss: ${a.overallLossPct||'—'}% · Target: ${a.target||'—'}% · Max Trades/Day: ${a.maxTradesPerDay||'—'} · Max/Week: ${a.maxTradesPerWeek||'—'} · ${count} trade${count===1?'':'s'} logged</div>
+        <div class="meta">${a.broker||'—'} · ${a.accountType==='broker'?'Broker Account':a.accountType==='backtest'?'Backtest':'Prop Firm'} · Size: ${a.size||'—'} · Risk/Trade: ${a.riskPct||'—'}% · Daily Loss: ${a.dailyLossPct||'—'}% · Overall Loss: ${a.overallLossPct||'—'}% · Target: ${a.target||'—'}% · Max Trades/Day: ${a.maxTradesPerDay||'—'} · Max/Week: ${a.maxTradesPerWeek||'—'} · ${count} trade${count===1?'':'s'} logged</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn ghost small" onclick="clearAccountTrades('${a.id}')">Clear Trades</button>
@@ -1182,6 +1357,7 @@ document.getElementById('saveBtn').addEventListener('click', async ()=>{
     lesson: document.getElementById('f-lesson').value,
     tags: document.getElementById('f-tags').value.split(',').map(s=>s.trim()).filter(Boolean),
     emotion: selectedEmo,
+    custom: readCustom(originalTrade),
     rulesFollowed: document.getElementById('chk-rules').checked,
     noRevenge: document.getElementById('chk-revenge').checked,
     riskMgmt: document.getElementById('chk-risk').checked,
@@ -1277,6 +1453,8 @@ function renderLedger(){
       <td>${t.pair||'—'}<br><span style="color:var(--ivory-dim);font-size:11px;">${t.session||''}</span>
         ${(t.tags&&t.tags.length)?'<br>'+t.tags.map(tg=>`<span class="tag-chip">${tg}</span>`).join(''):''}
         ${revengeFlags.has(t.id) ? '<br><span class="flag-chip">Revenge?</span>' : ''}
+        ${t.needsReview ? '<br><span class="flag-chip">Needs review</span>' : ''}
+        ${planChip(t)}
       </td>
       <td><span class="tag ${t.dir==='Buy'?'buy':'sell'}">${t.dir}</span></td>
       <td class="mono">${t.entryPrice||'—'}</td>
@@ -1333,12 +1511,13 @@ function renderSummary(){
     <div class="stat"><div class="k">Losing Trades</div><div class="v pl-neg">${losses}</div></div>
     <div class="stat"><div class="k">Best / Worst</div><div class="v" style="font-size:14px;">${best.pl>=0?'+':''}${best.pl||0} / ${worst.pl||0}</div></div>`;
 
-  const pct = arr => total ? ((arr.filter(Boolean).length/total)*100).toFixed(0) : 0;
-  const rulesPct = pct(list.map(t=>t.rulesFollowed));
-  const revengePct = pct(list.map(t=>t.noRevenge));
-  const riskPct = pct(list.map(t=>t.riskMgmt));
-  const patiencePct = pct(list.map(t=>t.patience));
-  const planPct = pct(list.map(t=>t.planFollowed));
+  const pct = arr => arr.length ? ((arr.filter(Boolean).length/arr.length)*100).toFixed(0) : 0;
+  const reviewed = list.filter(t=>!t.needsReview);
+  const rulesPct = pct(reviewed.map(t=>t.rulesFollowed));
+  const revengePct = pct(reviewed.map(t=>t.noRevenge));
+  const riskPct = pct(reviewed.map(t=>t.riskMgmt));
+  const patiencePct = pct(reviewed.map(t=>t.patience));
+  const planPct = pct(reviewed.map(t=>t.planFollowed));
   const aPlusPct = pct(list.map(t=>t.rrStatus==='Approved'));
 
   discGrid.innerHTML = `
@@ -1442,7 +1621,7 @@ function renderDisciplineStreak(list){
   const grid = document.getElementById('streakGrid');
   const byDate = {};
   list.forEach(t=>{
-    if(!t.date) return;
+    if(!t.date || t.needsReview) return;
     if(!byDate[t.date]) byDate[t.date] = [];
     byDate[t.date].push(t);
   });
@@ -1472,12 +1651,12 @@ function drawEquityCurve(list, acct){
   const points = [running];
   sorted.forEach(t=>{ running += (parseFloat(t.pl)||0); points.push(running); });
 
-  const dim = getComputedStyle(document.body).getPropertyValue('--ivory-dim').trim() || '#8996B0';
-  const brass = getComputedStyle(document.body).getPropertyValue('--brass').trim() || '#3B7CF5';
+  const dim = getComputedStyle(document.body).getPropertyValue('--ivory-dim').trim() || '#9C958A';
+  const brass = getComputedStyle(document.body).getPropertyValue('--brass').trim() || '#C6A15B';
   const hairline = getComputedStyle(document.body).getPropertyValue('--hairline').trim() || '#2A2C31';
 
   if(points.length < 2){
-    ctx.fillStyle = dim; ctx.font = '13px IBM Plex Sans';
+    ctx.fillStyle = dim; ctx.font = '13px Inter';
     ctx.fillText('Not enough trades yet to plot an equity curve.', 12, h/2);
     return;
   }
@@ -1498,7 +1677,7 @@ function drawEquityCurve(list, acct){
   ctx.lineTo(toXY(points.length-1, points[points.length-1])[0], h-pad);
   ctx.lineTo(toXY(0, points[0])[0], h-pad);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(59,124,245,0.08)'; ctx.fill();
+  ctx.fillStyle = 'rgba(198,161,91,0.08)'; ctx.fill();
 
   ctx.fillStyle = dim; ctx.font = '11px IBM Plex Mono';
   ctx.fillText(max.toFixed(0), 4, pad+8);
@@ -2120,6 +2299,7 @@ async function renderGallery(){
 
 /* ================= GRADE SYSTEM ================= */
 function computeGrade(t){
+  if(t.needsReview) return '—';
   const checks = [t.rulesFollowed, t.noRevenge, t.riskMgmt, t.patience, t.planFollowed].filter(Boolean).length;
   const rrOk = t.rrStatus === 'Approved';
   let score = checks; // 0-5
@@ -2193,26 +2373,27 @@ function statsForAccount(acctId){
 function renderCompare(){
   const combinedGrid = document.getElementById('combinedStatGrid');
   const wrap = document.getElementById('compareTableWrap');
-  if(accounts.length===0){
+  const live = accounts.filter(a=>a.accountType!=='backtest');
+  if(live.length===0){
     combinedGrid.innerHTML = `<div class="stat"><div class="k">No Accounts</div><div class="v">—</div></div>`;
     wrap.innerHTML = `<div class="empty-state">Add accounts to compare them.</div>`;
     return;
   }
   let combinedTotal=0, combinedWins=0, combinedPL=0, combinedSize=0;
-  accounts.forEach(a=>{
+  live.forEach(a=>{
     const s = statsForAccount(a.id);
     combinedTotal += s.total; combinedWins += s.wins; combinedPL += s.totalPL;
     combinedSize += parseFloat(a.size)||0;
   });
   const combinedWR = combinedTotal ? (combinedWins/combinedTotal*100) : 0;
   combinedGrid.innerHTML = `
-    <div class="stat"><div class="k">Total Accounts</div><div class="v">${accounts.length}</div></div>
+    <div class="stat"><div class="k">Total Accounts</div><div class="v">${live.length}</div></div>
     <div class="stat"><div class="k">Combined Starting Capital</div><div class="v">${combinedSize.toLocaleString()}</div></div>
     <div class="stat"><div class="k">Combined Trades</div><div class="v">${combinedTotal}</div></div>
     <div class="stat"><div class="k">Combined Win Rate</div><div class="v">${combinedWR.toFixed(1)}%</div></div>
     <div class="stat"><div class="k">Combined Net P/L</div><div class="v ${combinedPL>=0?'pl-pos':'pl-neg'}">${combinedPL>=0?'+':''}${combinedPL.toFixed(2)}</div></div>`;
 
-  const rows = accounts.map(a=>{
+  const rows = live.map(a=>{
     const s = statsForAccount(a.id);
     return `<tr>
       <td>${a.name}<br><span style="color:var(--ivory-dim);font-size:11px;">${a.broker||''}</span></td>
@@ -2352,6 +2533,7 @@ document.getElementById('exportJsonBtn').addEventListener('click', async ()=>{
     const backup = {
       exportedAt: new Date().toISOString(),
       accounts, trades, payouts, journalNotes, newsEvents, screenshots,
+      plans, library, customFields, checklist,
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
@@ -2382,8 +2564,14 @@ document.getElementById('restoreJsonBtn').addEventListener('click', async ()=>{
     if(data.screenshots){
       Object.keys(data.screenshots).forEach(key=> batch.set(userRef().collection('screenshots').doc(key), data.screenshots[key]));
     }
+    Object.entries(data.plans||{}).forEach(([id,v])=> batch.set(userRef().collection('plans').doc(id), v));
+    (data.library||[]).forEach(n=> batch.set(userRef().collection('library').doc(n.id), n));
+    if(data.customFields) batch.set(userRef().collection('meta').doc('fields'), {names:data.customFields});
+    if(data.checklist) batch.set(userRef().collection('meta').doc('checklist'), {items:data.checklist});
     await batch.commit();
     await loadAll();
+    await loadPlansAndKeys();
+    await loadExtras();
     await loadNewsEvents();
     renderAccountSwitcher(); renderAccounts(); renderLedger(); renderAccountOverview();
     resultBox.textContent = `Restored ${(data.accounts||[]).length} account(s), ${(data.trades||[]).length} trade(s).`;
@@ -2466,6 +2654,384 @@ document.getElementById('importBtn').addEventListener('click', async ()=>{
     renderAccountOverview();
     showToast(`${imported} trades backfilled`);
   }catch(e){ resultBox.textContent = 'Import failed: ' + e.message; }
+});
+
+/* ================= SESSION PLAN ================= */
+let plans = {};   // id: accountId_date
+let mt5Keys = {}; // accountId: sync key
+
+function planViolations(trade, plan, dayTrades){
+  if(!plan) return [];
+  const out = [];
+  if(plan.bias === 'None') out.push('no-trade day');
+  else if(plan.bias !== 'Both' && trade.dir !== plan.bias) out.push('against bias');
+  if(plan.sessions && plan.sessions.length && trade.session && !plan.sessions.includes(trade.session)) out.push('wrong session');
+  const at = t => `${t.date}T${t.time||'00:00'}`;
+  const ordered = [...dayTrades].sort((a,b)=> at(a).localeCompare(at(b)) || String(a.id).localeCompare(String(b.id)));
+  const pos = ordered.findIndex(t=>t.id===trade.id);
+  if(plan.maxTrades !== '' && plan.maxTrades != null && pos >= Number(plan.maxTrades)) out.push('over max trades');
+  if(Number(plan.maxLoss) > 0){
+    // only losses already realised when this trade was opened
+    const realised = ordered.filter(t=>t.id!==trade.id && t.closeTime && trade.time && t.closeTime >= (t.time||'') && t.closeTime <= trade.time)
+      .reduce((s,t)=>s+(parseFloat(t.pl)||0), 0);
+    if(realised <= -Number(plan.maxLoss)) out.push('after max loss');
+  }
+  return out;
+}
+function tradeViolations(t){
+  const day = trades.filter(x=>x.accountId===t.accountId && x.date===t.date);
+  return planViolations(t, plans[`${t.accountId}_${t.date}`], day);
+}
+function planChip(t){
+  const v = tradeViolations(t);
+  return v.length ? `<br><span class="flag-chip">Off plan: ${v.join(', ')}</span>` : '';
+}
+function showPlan(){
+  const dateEl = document.getElementById('pl-date');
+  if(!dateEl.value) dateEl.value = todayISO();
+  const p = plans[`${activeAccountId}_${dateEl.value}`] || {};
+  document.getElementById('pl-bias').value = p.bias || 'Both';
+  document.getElementById('pl-maxtrades').value = p.maxTrades ?? '';
+  document.getElementById('pl-maxloss').value = p.maxLoss ?? '';
+  document.getElementById('pl-levels').value = p.levels || '';
+  document.getElementById('pl-news').value = p.news || '';
+  document.querySelectorAll('.pl-session').forEach(c=> c.checked = (p.sessions||[]).includes(c.value));
+  renderChecklist(p.checks);
+  const day = trades.filter(t=>t.accountId===activeAccountId && t.date===dateEl.value);
+  const broken = day.filter(t=>tradeViolations(t).length).length;
+  document.getElementById('pl-result').textContent =
+    !p.date ? 'No plan saved for this date.' :
+    !day.length ? 'Plan saved. No trades yet.' :
+    `${day.length - broken} of ${day.length} trade(s) stayed inside the plan.`;
+}
+document.getElementById('pl-date').addEventListener('change', showPlan);
+document.getElementById('pl-save').addEventListener('click', async ()=>{
+  const date = document.getElementById('pl-date').value;
+  if(!activeAccountId || !date){ showToast('Select an account and date'); return; }
+  const plan = {
+    accountId: activeAccountId, date,
+    bias: document.getElementById('pl-bias').value,
+    maxTrades: document.getElementById('pl-maxtrades').value,
+    maxLoss: document.getElementById('pl-maxloss').value,
+    levels: document.getElementById('pl-levels').value,
+    news: document.getElementById('pl-news').value,
+    sessions: [...document.querySelectorAll('.pl-session:checked')].map(c=>c.value),
+    checks: [...document.querySelectorAll('.ck:checked')].map(c=>c.value),
+  };
+  try{
+    await userRef().collection('plans').doc(`${activeAccountId}_${date}`).set(plan);
+    plans[`${activeAccountId}_${date}`] = plan;
+    showPlan(); showToast('Plan saved');
+  }catch(e){ showToast('Could not save plan: '+e.message); }
+});
+
+/* ================= MT5 AUTO-SYNC ================= */
+async function loadPlansAndKeys(){
+  plans = {}; mt5Keys = {};
+  try{ (await userRef().collection('plans').get()).forEach(d=> plans[d.id] = d.data()); }catch(e){ console.warn('plans', e); }
+  try{ const s = await userRef().collection('meta').doc('mt5').get(); if(s.exists) mt5Keys = s.data().keys || {}; }catch(e){ console.warn('mt5 keys', e); }
+}
+function renderSync(){
+  const acct = accounts.find(a=>a.id===activeAccountId);
+  document.getElementById('sy-acct').textContent = acct ? acct.name : 'No account selected';
+  document.getElementById('sy-key').value = mt5Keys[activeAccountId] || '';
+}
+document.getElementById('sy-create').addEventListener('click', async ()=>{
+  if(!activeAccountId){ showToast('Select an account first'); return; }
+  if(mt5Keys[activeAccountId]){ showToast('This account already has a key. Revoke it first.'); return; }
+  const key = [...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const accountId = activeAccountId;
+  try{
+    await db.collection('syncKeys').doc(key).set({uid: currentUid, accountId});
+    await userRef().collection('meta').doc('mt5').set({keys:{[accountId]: key}}, {merge:true});
+    mt5Keys[accountId] = key; renderSync(); showToast('Sync key created');
+  }catch(e){ showToast('Could not create key: '+e.message); }
+});
+document.getElementById('sy-copy').addEventListener('click', async ()=>{
+  const key = mt5Keys[activeAccountId];
+  if(!key) return;
+  try{ await navigator.clipboard.writeText(key); showToast('Key copied'); }
+  catch(e){ document.getElementById('sy-key').select(); showToast('Long-press to copy'); }
+});
+document.getElementById('sy-revoke').addEventListener('click', async ()=>{
+  const accountId = activeAccountId, key = mt5Keys[accountId];
+  if(!key || !confirm('Revoke this key? The EA will stop syncing.')) return;
+  try{
+    await pullMt5Trades();
+    await db.collection('syncKeys').doc(key).delete();
+    await userRef().collection('meta').doc('mt5').update({['keys.'+accountId]: firebase.firestore.FieldValue.delete()});
+    delete mt5Keys[accountId]; renderSync(); showToast('Key revoked');
+  }catch(e){ showToast('Could not revoke: '+e.message); }
+});
+
+function sessionFromUtc(epoch){
+  const h = new Date(epoch*1000).getUTCHours();
+  if(h >= 8 && h < 13) return 'London';
+  if(h >= 13 && h < 17) return 'London/NY Overlap';
+  if(h >= 17 && h < 22) return 'New York';
+  return 'Asian';
+}
+function tradeFromDeal(id, d, accountId){
+  const open = new Date(d.openTime*1000), close = new Date(d.closeTime*1000);
+  const hm = x => String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');
+  // the ledger renders with innerHTML, so strip anything unexpected from incoming text
+  const symbol = String(d.symbol).replace(/[^A-Za-z0-9._#+-]/g,'').slice(0,20);
+  const dir = d.dir === 'Sell' ? 'Sell' : 'Buy';
+  const rr = (d.sl>0 && d.tp>0) ? computeRRFromValues(dir, d.entry, d.sl, d.tp) : null;
+  return {
+    id, accountId, date: localISO(open), market: symbol, pair: symbol, dir,
+    session: sessionFromUtc(d.openTime), strategy: '', time: hm(open), closeTime: hm(close),
+    entryPrice: String(d.entry), sl: d.sl>0 ? String(d.sl) : '', tp: d.tp>0 ? String(d.tp) : '',
+    exit: String(d.exit), lot: String(d.lot), pl: Number(d.pl).toFixed(2),
+    riskPts: rr ? rr.risk.toFixed(2) : null, rewardPts: rr ? rr.reward.toFixed(2) : null,
+    rrRatio: rr ? rr.rr.toFixed(2) : null, rrStatus: rr ? rr.status : 'n/a',
+    entryReason:'', exitReason:'', mistake:'', lesson:'', tags:[], emotion:null,
+    rulesFollowed:false, noRevenge:false, riskMgmt:false, patience:false, planFollowed:false,
+    hasScreenshot:false, hasScreenshotExit:false, needsReview:true,
+  };
+}
+let pulling = false;
+async function pullMt5Trades(){
+  if(pulling || !currentUid) return;
+  pulling = true;
+  const status = document.getElementById('sy-status');
+  let added = 0;
+  try{
+    for(const [accountId, key] of Object.entries(mt5Keys)){
+      if(!accounts.some(a=>a.id===accountId)) continue;
+      const snap = await db.collection('syncKeys').doc(key).collection('deals').where('imported','==',false).limit(200).get();
+      if(snap.empty) continue;
+      const batch = db.batch(), fresh = [];
+      snap.forEach(doc=>{
+        if(!trades.some(t=>t.id===doc.id)){
+          const t = tradeFromDeal(doc.id, doc.data(), accountId);
+          batch.set(userRef().collection('trades').doc(t.id), t);
+          fresh.push(t);
+        }
+        batch.update(doc.ref, {imported:true});
+      });
+      await batch.commit();
+      trades.unshift(...fresh); added += fresh.length;
+    }
+    status.textContent = `Last checked ${new Date().toLocaleTimeString()}: ${added} new trade(s).`;
+    if(added){
+      showToast(`${added} MT5 trade(s) synced`);
+      renderLedger(); renderAccounts(); renderAccountOverview(); updateDailyLossWarning(); updateOverallLossWarning();
+      updateOvertradingWarning(); updateWeeklyGoalWarning(); updateCooldownBanner();
+    }
+  }catch(e){ status.textContent = 'Sync failed: ' + e.message; console.warn(e); }
+  finally{ pulling = false; renderSync(); }
+}
+document.getElementById('sy-pull').addEventListener('click', pullMt5Trades);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pullMt5Trades(); });
+
+/* ================= MONTE CARLO ================= */
+function monteCarlo(pls, o, rand = Math.random){
+  const target = o.size*o.target/100, daily = o.size*o.daily/100, overall = o.size*o.overall/100;
+  let pass = 0, breach = 0, passDays = 0;
+  for(let r=0;r<o.runs;r++){
+    let equity = 0, done = false;
+    for(let d=1; d<=o.days && !done; d++){
+      let day = 0;
+      for(let i=0;i<o.perDay;i++){
+        const pl = pls[Math.floor(rand()*pls.length)] * o.mult;
+        equity += pl; day += pl;
+        if((daily>0 && day <= -daily) || (overall>0 && equity <= -overall)){ breach++; done = true; break; }
+        if(target>0 && equity >= target){ pass++; passDays += d; done = true; break; }
+      }
+    }
+  }
+  return {pass: pass/o.runs*100, breach: breach/o.runs*100, open: (o.runs-pass-breach)/o.runs*100, avgDays: pass ? passDays/pass : null};
+}
+function showSim(){
+  const a = accounts.find(x=>x.id===activeAccountId) || {};
+  document.getElementById('mc-size').value = a.size || '';
+  document.getElementById('mc-target').value = a.target || '';
+  document.getElementById('mc-daily').value = a.dailyLossPct || '';
+  document.getElementById('mc-overall').value = a.overallLossPct || '';
+  document.getElementById('mc-result').innerHTML = '';
+}
+document.getElementById('mc-run').addEventListener('click', ()=>{
+  const num = id => parseFloat(document.getElementById(id).value) || 0;
+  const pls = currentAccountTrades().map(t=>parseFloat(t.pl)).filter(v=>!isNaN(v));
+  if(pls.length < 20){ showToast(`Need at least 20 closed trades (you have ${pls.length})`); return; }
+  const o = {size:num('mc-size'), target:num('mc-target'), daily:num('mc-daily'), overall:num('mc-overall'),
+    perDay:Math.min(50, Math.max(1, Math.round(num('mc-perday')))), days:Math.min(365, Math.max(1, Math.round(num('mc-days')))), mult:num('mc-mult'), runs:5000};
+  if(o.size<=0 || o.target<=0 || o.overall<=0 || o.mult<=0){ showToast('Fill in balance, target, overall loss and multiplier'); return; }
+  const r = monteCarlo(pls, o);
+  const box = (k,v,c='') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`;
+  document.getElementById('mc-result').innerHTML =
+    box('Hit Target', r.pass.toFixed(1)+'%', 'pl-pos') + box('Breached', r.breach.toFixed(1)+'%', 'pl-neg') +
+    box('Neither', r.open.toFixed(1)+'%') + box('Avg Days to Pass', r.avgDays ? r.avgDays.toFixed(1) : '—') +
+    box('Trades Sampled', pls.length);
+});
+
+/* ================= LIBRARY, FIELDS, CHECKLIST ================= */
+let library = [], customFields = [];
+let checklist = ['Checked high-impact news','Marked higher-timeframe zones','Set max loss for today','Calm enough to trade'];
+const el = (tag, text, cls) => { const e = document.createElement(tag); if(text!=null) e.textContent = text; if(cls) e.className = cls; return e; };
+const lines = id => [...new Set(document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean))];
+
+async function loadExtras(){
+  try{ library = (await userRef().collection('library').get()).docs.map(d=>d.data()); }catch(e){ library = []; }
+  try{ const s = await userRef().collection('meta').doc('fields').get(); customFields = s.exists ? s.data().names || [] : []; }catch(e){ customFields = []; }
+  try{ const s = await userRef().collection('meta').doc('checklist').get(); if(s.exists) checklist = s.data().items || checklist; }catch(e){}
+  renderLibrary(); renderCustomInputs();
+  document.getElementById('cf-names').value = customFields.join('\n');
+  document.getElementById('ck-items').value = checklist.join('\n');
+  renderChecklist();
+}
+function renderChecklist(done = []){
+  const box = document.getElementById('ck-list'); box.innerHTML = '';
+  checklist.forEach(item=>{
+    const row = el('div', null, 'check-row'), c = el('input', null, 'ck');
+    c.type = 'checkbox'; c.value = item; c.checked = (done||[]).includes(item);
+    c.addEventListener('change', async ()=>{
+      const date = document.getElementById('pl-date').value || todayISO(), id = `${activeAccountId}_${date}`;
+      if(!activeAccountId) return;
+      const checks = [...document.querySelectorAll('.ck:checked')].map(x=>x.value);
+      // ticks alone do not create trading limits
+      const plan = {...(plans[id] || {accountId:activeAccountId, date, bias:'Both', maxTrades:'', maxLoss:'', levels:'', news:'', sessions:[]}), checks};
+      try{ await userRef().collection('plans').doc(id).set(plan); plans[id] = plan; }catch(e){ showToast('Could not save tick'); }
+    });
+    row.append(c, el('span', item)); box.append(row);
+  });
+}
+document.getElementById('ck-save').addEventListener('click', async ()=>{
+  checklist = lines('ck-items');
+  try{ await userRef().collection('meta').doc('checklist').set({items:checklist}); showPlan(); showToast('Checklist saved'); }
+  catch(e){ showToast('Could not save: '+e.message); }
+});
+function renderCustomInputs(){
+  const box = document.getElementById('cf-inputs'); box.innerHTML = '';
+  customFields.forEach(name=>{
+    const f = el('div', null, 'field'), i = el('input', null, 'cf');
+    i.dataset.name = name; f.append(el('label', name), i); box.append(f);
+  });
+  document.getElementById('cf-empty').style.display = customFields.length ? 'none' : 'block';
+}
+function readCustom(original){
+  const out = {...((original && original.custom) || {})}; // keep values of removed fields
+  document.querySelectorAll('.cf').forEach(i=> out[i.dataset.name] = i.value);
+  return out;
+}
+function fillCustom(values){ document.querySelectorAll('.cf').forEach(i=> i.value = (values||{})[i.dataset.name] || ''); }
+document.getElementById('cf-save').addEventListener('click', async ()=>{
+  customFields = lines('cf-names').slice(0,12);
+  try{ await userRef().collection('meta').doc('fields').set({names:customFields}); renderCustomInputs(); showToast('Fields saved'); }
+  catch(e){ showToast('Could not save: '+e.message); }
+});
+function renderLibrary(){
+  const box = document.getElementById('lb-list'); box.innerHTML = '';
+  library.forEach(n=>{
+    const row = el('div', null, 'review-entry'), body = el('div', n.body), del = el('button', 'Delete', 'btn ghost small');
+    body.style.whiteSpace = 'pre-wrap'; del.style.marginTop = '10px';
+    del.addEventListener('click', async ()=>{
+      if(!confirm('Delete this playbook entry?')) return;
+      try{ await userRef().collection('library').doc(n.id).delete(); library = library.filter(x=>x.id!==n.id); renderLibrary(); }catch(e){ showToast('Could not delete'); }
+    });
+    row.append(el('strong', n.title), body, del); box.append(row);
+  });
+}
+document.getElementById('lb-add').addEventListener('click', async ()=>{
+  const title = document.getElementById('lb-title').value.trim(), body = document.getElementById('lb-body').value.trim();
+  if(!title){ showToast('Add a title'); return; }
+  const n = {id: uid('lib'), title, body};
+  try{
+    await userRef().collection('library').doc(n.id).set(n); library.push(n); renderLibrary();
+    document.getElementById('lb-title').value = ''; document.getElementById('lb-body').value = '';
+  }catch(e){ showToast('Could not save: '+e.message); }
+});
+
+/* ================= ECONOMIC CALENDAR ================= */
+function showCalendar(){
+  const box = document.getElementById('cal-box');
+  if(box.childElementCount) return;
+  const wrap = el('div', null, 'tradingview-widget-container'), inner = el('div', null, 'tradingview-widget-container__widget'), sc = el('script');
+  sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js'; sc.async = true;
+  sc.textContent = JSON.stringify({colorTheme: document.body.classList.contains('light') ? 'light' : 'dark', isTransparent:true, width:'100%', height:590, locale:'en', importanceFilter:'0,1', countryFilter:'us,eu,gb,jp,cn'});
+  const credit = el('a', 'Economic calendar by TradingView'); credit.href = 'https://www.tradingview.com/economic-calendar/'; credit.target = '_blank'; credit.rel = 'noopener'; credit.style.cssText = 'font-size:11px;color:var(--ivory-dim);';
+  wrap.append(inner, sc); box.append(wrap, credit);
+}
+
+/* ================= MACRO DATA (World Bank) ================= */
+const MACRO = [['GDP growth %','NY.GDP.MKTP.KD.ZG'],['Inflation %','FP.CPI.TOTL.ZG'],['Unemployment %','SL.UEM.TOTL.ZS'],['Current account % GDP','BN.CAB.XOKA.GD.ZS'],['Real interest rate %','FR.INR.RINR']];
+let countriesLoaded = false;
+async function wb(path){
+  const r = await fetch(`https://api.worldbank.org/v2/${path}`);
+  if(!r.ok) throw new Error('World Bank returned '+r.status);
+  const j = await r.json(); return j[1] || [];
+}
+async function loadCountries(){
+  if(countriesLoaded) return;
+  try{
+    const list = (await wb('country?format=json&per_page=400')).filter(c=>c.region && c.region.value!=='Aggregates').sort((a,b)=>a.name.localeCompare(b.name));
+    ['mx-a','mx-b'].forEach((id,n)=>{
+      const sel = document.getElementById(id); sel.innerHTML = '';
+      list.forEach(c=>{ const o = el('option', c.name); o.value = c.id; sel.append(o); });
+      sel.value = n ? 'USA' : 'PAK';
+    });
+    countriesLoaded = true;
+  }catch(e){ document.getElementById('mx-result').textContent = 'Could not load countries: '+e.message; }
+}
+document.getElementById('mx-load').addEventListener('click', async ()=>{
+  const box = document.getElementById('mx-result'), a = document.getElementById('mx-a'), b = document.getElementById('mx-b');
+  if(!a.value) return;
+  box.textContent = 'Loading…';
+  try{
+    const get = async (c, code) => { const d = (await wb(`country/${c}/indicator/${code}?format=json&mrnev=1`))[0]; return d ? `${Number(d.value).toFixed(2)} (${d.date})` : '—'; };
+    const rows = await Promise.all(MACRO.map(async ([label, code])=>[label, await get(a.value, code), await get(b.value, code)]));
+    const table = el('table');
+    [['Indicator', a.selectedOptions[0].textContent, b.selectedOptions[0].textContent], ...rows].forEach((r,i)=>{
+      const tr = el('tr'); r.forEach(v=> tr.append(el(i?'td':'th', v))); table.append(tr);
+    });
+    box.innerHTML = ''; box.append(table);
+  }catch(e){ box.textContent = 'Could not load data: '+e.message; }
+});
+
+/* ================= AI TRADE REVIEW (own key) ================= */
+const aiStore = {get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function aiShow(){
+  const p = document.getElementById('ai-provider').value;
+  document.getElementById('ai-key').value = aiStore.get('ahsanfx_ai_key_'+p);
+  document.getElementById('ai-model').value = aiStore.get('ahsanfx_ai_model_'+p) || (p==='claude' ? 'claude-sonnet-5-5' : '');
+}
+document.getElementById('ai-provider').addEventListener('change', aiShow); aiShow();
+document.getElementById('ai-forget').addEventListener('click', ()=>{
+  ['claude','openai','gemini'].forEach(p=>aiStore.del('ahsanfx_ai_key_'+p)); aiShow(); showToast('Keys removed from this browser');
+});
+function aiRequest(provider, model, key, prompt){
+  const json = {'content-type':'application/json'};
+  if(provider==='claude') return {url:'https://api.anthropic.com/v1/messages',
+    headers:{...json,'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:{model, max_tokens:4000, messages:[{role:'user',content:prompt}]},
+    read:j=>(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')};
+  if(provider==='openai') return {url:'https://api.openai.com/v1/chat/completions',
+    headers:{...json, authorization:'Bearer '+key}, body:{model, messages:[{role:'user',content:prompt}]},
+    read:j=>j.choices?.[0]?.message?.content};
+  return {url:`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    headers:{...json,'x-goog-api-key':key}, body:{contents:[{parts:[{text:prompt}]}]},
+    read:j=>j.candidates?.[0]?.content?.parts?.map(x=>x.text).join('')};
+}
+document.getElementById('ai-run').addEventListener('click', async ()=>{
+  const v = id => document.getElementById(id).value.trim();
+  const provider = v('ai-provider'), model = v('ai-model'), key = v('ai-key'), out = document.getElementById('ai-output'), btn = document.getElementById('ai-run');
+  const list = currentAccountTrades().slice(0,50);
+  if(!key || !model){ showToast('Add your model ID and API key'); return; }
+  if(!list.length){ showToast('No trades to review on this account'); return; }
+  aiStore.set('ahsanfx_ai_key_'+provider, key); aiStore.set('ahsanfx_ai_model_'+provider, model);
+  const keep = ['date','time','session','pair','dir','pl','lot','rrRatio','strategy','tags','entryReason','exitReason','mistake','lesson','emotion','rulesFollowed','planFollowed','needsReview','custom'];
+  const data = list.map(t=>Object.fromEntries(keep.filter(k=>t[k]!=null && t[k]!=='').map(k=>[k,t[k]])));
+  const prompt = `You are reviewing a trader's journal. Focus on process, risk and discipline. Do not give buy or sell signals. Say when the sample is too small. Trades with needsReview have not been self-assessed.\n\nQuestion: ${v('ai-question')}\n\nTrades (JSON):\n${JSON.stringify(data)}`;
+  const r = aiRequest(provider, model, key, prompt);
+  btn.disabled = true; out.textContent = 'Reviewing…';
+  try{
+    const res = await fetch(r.url, {method:'POST', headers:r.headers, body:JSON.stringify(r.body)});
+    const j = await res.json();
+    if(!res.ok) throw new Error(j.error?.message || res.status);
+    out.textContent = r.read(j) || 'The provider returned no text.';
+  }catch(e){ out.textContent = 'Review failed: '+e.message; }
+  finally{ btn.disabled = false; }
 });
 </script>
 </body>
